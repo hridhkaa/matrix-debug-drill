@@ -10,9 +10,11 @@ jobs:
   test:
     runs-on: ${{ matrix.os }}
     strategy:
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-        node: [18, 20, 22]
+  # Let every compatibility combination finish so all failures are visible.
+  fail-fast: false
+  matrix:
+    os: [ubuntu-latest, windows-latest]
+    node: [18, 20, 22]
     steps:
       - uses: actions/checkout@v4
       - name: Print environment info for debugging
